@@ -1,113 +1,112 @@
-# 🎙️ VoiceAI Assistant
+# VoiceAI Assistant
 
-> A high-performance, real-time voice-interactive application engineered for fluid, natural conversation.
+A voice assistant for the browser. You speak, it transcribes, answers with the LLM you choose, and reads the answer back.
 
-**[🔴 Live Demo: Try VoiceAI Assistant Here](https://voice-ai-assistant-theta.vercel.app/)**
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-## Live Demo
+## Live demo
 
-![Live Demo](docs/media/demo.gif)
+Live deployment: [voice-ai-assistant-theta.vercel.app](https://voice-ai-assistant-theta.vercel.app/)
 
-[Watch full MP4 walkthrough](docs/media/demo.mp4)
+![Walkthrough of the voice interface and the System Core settings dialog](docs/media/demo.gif)
+
+[Watch the MP4 walkthrough](docs/media/demo.mp4)
 
 ## Screenshots
 
-| System Core Configuration | Voice Interaction Workspace |
+| System Core settings | Voice interface |
 | :---: | :---: |
-| ![System Core Configuration](docs/media/screenshot-desktop.png) | ![Voice Interaction Workspace](docs/media/screenshot-interactive.png) |
+| ![System Core dialog with provider, API key, and model fields for the LLM and STT stages](docs/media/screenshot-desktop.png) | ![Idle voice interface with the microphone button and settings icon](docs/media/screenshot-interactive.png) |
 
-## Why This Exists
+## Why this exists
 
-Traditional voice assistants often suffer from high latency, making conversations feel robotic and disjointed. VoiceAI Assistant solves this by implementing an ultra-low latency pipeline (<500ms target) combined with a Bring Your Own Key (BYOK) architecture. It allows developers and users to seamlessly connect multiple AI providers for perception, intelligence, and synthesis without compromising on speed or privacy.
+Voice assistants feel robotic when each reply takes seconds to arrive. This project keeps the pipeline short, with a response time target under 500 ms, and uses a bring-your-own-key (BYOK) model. You can connect a different provider for each stage (speech to text, LLM, and text to speech) and your keys never reach a server database.
 
-## ✨ Key Features
+## Features
 
-*   **⚡ Ultra-Low Latency:** Optimized pipeline designed to keep response times under 500ms for a natural conversational flow.
-*   **🔑 Bring Your Own Key (BYOK):** No server-side key storage. Your API keys stay in your browser's `localStorage` and are only used for the duration of the request.
-*   **🌐 Multi-Provider Support:** Mix and match providers for different stages of the pipeline (e.g., OpenAI for STT, Anthropic for LLM, ElevenLabs for TTS).
-*   **🟢 Local AI Ready:** Support for local providers like Ollama, LM Studio, or custom Whisper endpoints via OpenAI-compatible API routes.
-*   **💎 Emerald Aesthetic:** A sleek, glossy UI with fluid animations, glassmorphism, and real-time waveform visualizations.
-*   **🎙️ Smart Interaction:** Push-to-talk interface with automatic interruption handling (barge-in support).
+- Bring your own keys: no server-side key storage. Keys stay in your browser's `localStorage` and are used only for the duration of a request.
+- Mixed providers: pick a different provider for each stage, for example OpenAI for speech to text, Anthropic for the LLM, and ElevenLabs for text to speech.
+- Local models: Ollama, LM Studio, or a custom Whisper endpoint work through OpenAI-compatible API routes.
+- Interface: glassmorphism styling with an emerald accent, animated transitions, and a real-time waveform.
+- Interruption: click the microphone while the assistant is speaking to stop playback and start a new recording.
 
-## 🚀 Quick Start
-
-Get your VoiceAI Assistant up and running in under 2 minutes.
+## Quick start
 
 ### Prerequisites
 
-*   Node.js 20.x or later
-*   npm or yarn
-*   API keys for your preferred LLM, STT, and TTS providers
+- Node.js 20.x or later
+- npm or yarn
+- API keys for your preferred LLM, speech-to-text, and text-to-speech providers
 
 ### Installation
 
-1. **Clone the repository:**
+1. Clone the repository:
    ```bash
    git clone https://github.com/GaneshArwan/VoiceAIAssistant.git
    cd VoiceAIAssistant
    ```
 
-2. **Install dependencies:**
+2. Install dependencies:
    ```bash
    npm install
    ```
 
-3. **Start the development server:**
+3. Start the development server:
    ```bash
    npm run dev
    ```
 
-4. **Open the application:**
-   Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## 📖 Usage Guide
+## Usage
 
-### 1. Configuration (The "System Core")
-Upon your first visit, the **System Core** settings dialog will prompt you to configure your API providers. You must set up at least one provider for each of the three pipeline stages:
+### 1. Configure providers (System Core)
 
-*   **Intelligence (LLM):** The reasoning engine (e.g., GPT-5.2 Mini, Claude).
-*   **Perception (STT):** Transcribes your voice (e.g., Whisper).
-*   **Synthesis (TTS):** Gives the assistant a voice (e.g., OpenAI TTS, ElevenLabs).
+On the first visit, the System Core dialog asks for your API providers. Set at least one provider for each of the three pipeline stages:
 
-### 2. How It Works: The 3-Stage Pipeline
+- Intelligence (LLM): the reasoning engine, for example GPT-5.2 Mini or Claude.
+- Perception (STT): transcribes your voice, for example Whisper.
+- Synthesis (TTS): speaks the answer, for example OpenAI TTS or ElevenLabs.
 
-VoiceAI Assistant breaks down the interaction into three seamless, highly optimized stages:
+### 2. The three-stage pipeline
 
-1.  **Listening:** Press and hold the microphone button to record your voice. Your browser captures high-efficiency WebM audio.
-2.  **Thinking:** Once released, the system sends the audio blob to the Perception API. The transcribed text is immediately forwarded along with the last 10 conversation turns to the Intelligence API.
-3.  **Speaking:** The generated response is instantly routed to the Synthesis API, which streams an MP3 audio buffer back to the browser for immediate, auto-played response.
+1. **Listening:** tap the microphone button to record. The browser captures WebM audio.
+2. **Thinking:** when recording stops, the app sends the audio blob to the Perception API. The transcript goes to the Intelligence API together with the last 10 conversation turns.
+3. **Speaking:** the response goes to the Synthesis API, which streams an MP3 buffer back to the browser and plays it automatically.
 
-### 3. Interruption & Barge-In
-If the assistant is speaking and you wish to interrupt, simply click the microphone button again. The Web Audio API will instantly terminate the active playback, allowing you to start a new recording immediately.
+### 3. Interrupting the assistant
 
-## ⚙️ Supported Providers
+If the assistant is speaking and you want to interrupt, click the microphone button again. The Web Audio API stops the current playback so you can record a new message immediately.
 
-| Stage | Supported Providers |
+## Supported providers
+
+| Stage | Providers |
 | :--- | :--- |
-| **Intelligence (LLM)** | Google Gemini, OpenAI (GPT-4o/5.2), Anthropic Claude, Local (Ollama/LM Studio) |
-| **Perception (STT)** | Google Gemini, OpenAI Whisper, Local (Whisper-compatible) |
-| **Synthesis (TTS)** | Google Translate (Free), Google Gemini, OpenAI TTS, ElevenLabs, Local |
+| Intelligence (LLM) | Google Gemini, OpenAI (GPT-4o/5.2), Anthropic Claude, Local (Ollama/LM Studio) |
+| Perception (STT) | Google Gemini, OpenAI Whisper, Local (Whisper-compatible) |
+| Synthesis (TTS) | Google Translate (free), Google Gemini, OpenAI TTS, ElevenLabs, Local |
 
-## 🛠️ Tech Stack
+## Tech stack
 
-*   **Framework:** Next.js 15 (App Router, Server Actions)
-*   **Styling:** Tailwind CSS 4, custom Glassmorphism, Emerald Aesthetic
-*   **Animations:** Framer Motion, CSS Keyframes
-*   **Icons:** Lucide React
+| Layer | Technology |
+| :--- | :--- |
+| Framework | Next.js 16 (App Router) |
+| Styling | Tailwind CSS 4 |
+| Animation | Framer Motion, CSS keyframes |
+| Icons | Lucide React |
 
-## 🤝 Contributing
+## Contributing
 
-We love contributions! If you have a feature request, bug report, or want to improve the codebase, please feel free to submit a Pull Request. 
+Contributions are welcome. To propose a change, fork the repository and open a pull request:
 
-1.  Fork the Project
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
+1. Fork the project.
+2. Create a branch: `git checkout -b feature/<name>`.
+3. Commit your changes: `git commit -m "<message>"`.
+4. Push the branch: `git push origin feature/<name>`.
+5. Open a pull request.
 
-## 📄 License
+## License
 
-Distributed under the MIT License. See the [MIT License](LICENSE) file for more information.
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
