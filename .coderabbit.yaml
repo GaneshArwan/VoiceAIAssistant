@@ -1,0 +1,79 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+version: 2
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "chill"
+  request_changes_workflow: false
+  high_level_summary: true
+  high_level_summary_in_walkthrough: false
+  review_status: true
+  commit_status: true
+  fail_commit_status: false
+  collapse_walkthrough: true
+  changed_files_summary: true
+  sequence_diagrams: false
+  assess_linked_issues: true
+  related_issues: true
+  related_prs: true
+  suggested_labels: false
+  suggested_reviewers: false
+  poem: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    auto_pause_after_reviewed_commits: 2
+    drafts: false
+    ignore_title_keywords:
+      - "WIP"
+      - "DO NOT MERGE"
+      - "[skip review]"
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "renovate[bot]"
+      - "github-actions[bot]"
+      - "openhack-agent[bot]"
+    base_branches:
+      - "main"
+
+  path_filters:
+    - "!**/*.lock"
+    - "!**/package-lock.json"
+    - "!**/yarn.lock"
+    - "!**/pnpm-lock.yaml"
+    - "!**/poetry.lock"
+    - "!**/uv.lock"
+    - "!**/Cargo.lock"
+    - "!**/go.sum"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!**/.next/**"
+    - "!**/out/**"
+    - "!**/coverage/**"
+    - "!**/*.min.js"
+    - "!**/*.min.css"
+    - "!**/*.map"
+    - "!**/docs/media/**"
+
+  path_instructions:
+    - path: ".github/workflows/**"
+      instructions: |
+        - Enforce explicit least-privilege GITHUB_TOKEN permissions.
+        - Flag pull_request_target combined with untrusted checkouts or shell injection via ${{ github.event.* }}.
+        - Verify concurrency cancellation and Node 24-compatible action versions (no Node 20 actions).
+    - path: "src/app/api/**"
+      instructions: |
+        - Verify audio upload validation, SSRF checks on local endpoints, and provider error sanitization.
+    - path: "src/lib/**"
+      instructions: |
+        - Check Web Audio / barge-in cleanup and API key non-leakage.
+
+chat:
+  auto_reply: true
+
+knowledge_base:
+  opt_out: false
+  learnings:
+    scope: "local"
