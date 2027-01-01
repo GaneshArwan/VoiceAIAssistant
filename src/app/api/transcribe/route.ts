@@ -30,7 +30,12 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Settings not provided' }, { status: 400 });
     }
 
-    let settings: any;
+    let settings: {
+      provider: string;
+      apiKey?: string;
+      baseURL?: string;
+      model?: string;
+    };
     try {
       settings = JSON.parse(settingsStr);
     } catch {
@@ -67,7 +72,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ text: response.text });
       
     } else if (settings.provider === 'gemini') {
-      const genAI = new GoogleGenerativeAI(settings.apiKey);
+      const geminiApiKey = settings.apiKey?.trim();
+      if (!geminiApiKey) {
+        return NextResponse.json({ error: 'API key is missing for gemini STT' }, { status: 401 });
+      }
+      const genAI = new GoogleGenerativeAI(geminiApiKey);
       const arrayBuffer = await file.arrayBuffer();
       const base64Audio = Buffer.from(arrayBuffer).toString('base64');
 
