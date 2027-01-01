@@ -25,36 +25,37 @@ export function isSafeBaseUrl(url?: string): boolean {
 }
 
 export function validateProviderConfig(
-  config: any,
+  config: unknown,
   validProviders: string[],
   requireApiKey = false
 ): { isValid: boolean; error?: string } {
   if (!config || typeof config !== 'object') {
     return { isValid: false, error: 'Config must be an object' };
   }
-  if (typeof config.provider !== 'string' || !validProviders.includes(config.provider)) {
-    return { isValid: false, error: `Invalid provider: ${config.provider}` };
+  const cfg = config as Record<string, unknown>;
+  if (typeof cfg.provider !== 'string' || !validProviders.includes(cfg.provider)) {
+    return { isValid: false, error: `Invalid provider: ${String(cfg.provider)}` };
   }
-  if (requireApiKey && config.provider !== 'local' && config.provider !== 'google') {
-    if (typeof config.apiKey !== 'string' || !config.apiKey.trim()) {
-      return { isValid: false, error: `API key is required for provider: ${config.provider}` };
+  if (requireApiKey && cfg.provider !== 'local' && cfg.provider !== 'google') {
+    if (typeof cfg.apiKey !== 'string' || !cfg.apiKey.trim()) {
+      return { isValid: false, error: `API key is required for provider: ${cfg.provider}` };
     }
   }
-  if (config.apiKey && typeof config.apiKey !== 'string') {
+  if (cfg.apiKey && typeof cfg.apiKey !== 'string') {
     return { isValid: false, error: 'API key must be a string' };
   }
-  if (config.model && typeof config.model !== 'string') {
+  if (cfg.model && typeof cfg.model !== 'string') {
     return { isValid: false, error: 'Model ID must be a string' };
   }
-  if (config.baseURL) {
-    if (typeof config.baseURL !== 'string') {
+  if (cfg.baseURL) {
+    if (typeof cfg.baseURL !== 'string') {
       return { isValid: false, error: 'Base URL must be a string' };
     }
-    if (!isSafeBaseUrl(config.baseURL)) {
+    if (!isSafeBaseUrl(cfg.baseURL)) {
       return { isValid: false, error: 'Base URL violates security policy' };
     }
   }
-  if (config.projectId && typeof config.projectId !== 'string') {
+  if (cfg.projectId && typeof cfg.projectId !== 'string') {
     return { isValid: false, error: 'Project ID must be a string' };
   }
   return { isValid: true };

@@ -112,7 +112,7 @@ export async function POST(req: Request) {
         response_format: 'mp3',
       });
 
-      return new NextResponse(mp3.body as any, {
+      return new NextResponse(mp3.body as BodyInit, {
         headers: {
           'Content-Type': 'audio/mpeg',
           'Transfer-Encoding': 'chunked',
